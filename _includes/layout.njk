@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>{{ title }}</title>
+    {% if description %}<meta name="description" content="{{ description }}">{% else %}<meta name="description" content="{{ metadata.description }}">{% endif %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="wrap site-header__inner">
+            <a class="site-logo" href="/">Accord Watertech <span>&amp; Infrastructure</span></a>
+            <nav class="site-nav">
+                <a href="/">Home</a>
+                <a href="/about">About</a>
+                <a href="/products">Products</a>
+                <a href="/projects">Projects</a>
+                <a href="/careers">Careers</a>
+                <a href="/contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+    {{ content | safe }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap site-footer__inner">
+            <div class="site-footer__brand">
+                <p class="site-footer__name">Accord Watertech &amp; Infrastructure</p>
+                <p class="site-footer__tagline">Engineering the Urban Water Cycle</p>
+            </div>
+            <div class="site-footer__columns">
+                <div class="site-footer__col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="/about">About</a></li>
+                        <li><a href="/careers">Careers</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Capabilities</h3>
+                    <ul>
+                        <li><a href="/about#structure">Manufacturing</a></li>
+                        <li><a href="/about#structure">EPC &amp; Turnkey</a></li>
+                        <li><a href="/about#structure">O&amp;M</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="/products#super-sucker">Super Sucker Machines</a></li>
+                        <li><a href="/products#metering">Smart Meters</a></li>
+                        <li><a href="/products#scada">SCADA Platform</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Contact</h3>
+                    <ul>
+                        <!-- VERIFY: confirm registered office wording/details before publishing -->
+                        <li>Registered Office: Navi Mumbai, Maharashtra, India</li>
+                        <!-- VERIFY: insert general enquiries email -->
+                        <li><a href="mailto:">General Enquiries</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="wrap site-footer__legal">
+            <p>&copy; 2026 Accord Watertech &amp; Infrastructure Pvt. Ltd.</p>
+        </div>
+    </footer>
+</body>
+</html>
