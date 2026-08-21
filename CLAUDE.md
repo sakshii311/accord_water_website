@@ -5,8 +5,10 @@ content brief ("Accord Watertech & Infrastructure — Website Content Brief").
 
 ## Status
 
-Content and page structure (Home, About, Products, Projects, Careers, Contact)
-are built out per the brief. **Visual design is a placeholder scaffold** —
+The site is a single-scroll page: Home, About, Products, Projects, Careers,
+and Contact are all sections on `index.md`, navigated via in-page anchor
+links (`#about`, `#products`, etc.) rather than separate routes. Content per
+section is built out per the brief. **Visual design is a placeholder scaffold** —
 neutral, unbranded styling in `styles.css` — pending the client's Direction
 A/B reference file (Newsreader + Hanken Grotesk, deep marine navy + water-teal
 palette, premium corporate style referenced against Xylem/Veolia/Jacobs).
@@ -64,8 +66,16 @@ that reference is provided.
 
 ## Structure
 
-- `_includes/layout.njk` — shared header/nav/footer for all 6 pages.
+- `_includes/layout.njk` — shared header/nav/footer, with nav links pointing
+  to in-page anchors (`#home`, `#about`, `#products`, `#projects`,
+  `#careers`, `#contact`).
 - `_data/metadata.json` — site title/description used as defaults.
-- `styles.css` — single shared stylesheet (passthrough-copied by `.eleventy.js`).
-- One page per top-level route: `index.md`, `about.md`, `products.md`,
-  `projects.md`, `careers.md`, `contact.md`.
+- `styles.css` — single shared stylesheet (passthrough-copied by `.eleventy.js`),
+  includes `scroll-behavior: smooth` for anchor navigation.
+- `index.md` — the entire site. Former standalone pages (About, Products,
+  Projects, Careers, Contact) are now stacked `<section>` blocks in this one
+  file, each carrying the anchor `id` the nav/footer link to. Sub-anchors
+  used by the footer's "Capabilities"/"Products" columns (`#structure`,
+  `#super-sucker`, `#metering`, `#scada`) live on nested sections within
+  those blocks. Do not reintroduce separate page files for these sections —
+  add new content as sections within `index.md` instead.
